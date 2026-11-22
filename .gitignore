@@ -6,6 +6,11 @@ out/
 .DS_Store
 
 # OpenOrchestrate runtime state
-.openorchestrate/state.db
-.openorchestrate/state.db-*
-.openorchestrate/logs/
+# Local only. Never pushed.
+.oo/
+
+# Local-only agent context (never pushed, still read by the seats)
+.opencode/
+.grok/
+AGENTS.md
+DESIGN.md
