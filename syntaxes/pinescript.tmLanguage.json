@@ -247,8 +247,24 @@
     "types": {
       "patterns": [
         {
-          "name": "storage.type.qualifier.pinescript",
-          "match": "\\b(series|simple|const|input|literal)\\b"
+          "name": "storage.type.qualifier.series.pinescript",
+          "match": "\\b(series)\\b"
+        },
+        {
+          "name": "storage.type.qualifier.simple.pinescript",
+          "match": "\\b(simple)\\b"
+        },
+        {
+          "name": "storage.type.qualifier.const.pinescript",
+          "match": "\\b(const)\\b"
+        },
+        {
+          "name": "storage.type.qualifier.input.pinescript",
+          "match": "\\b(input)\\b"
+        },
+        {
+          "name": "storage.type.qualifier.literal.pinescript",
+          "match": "\\b(literal)\\b"
         },
         {
           "name": "storage.type.pinescript",

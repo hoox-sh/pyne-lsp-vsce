@@ -19,7 +19,7 @@
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { KIND_ICONS, decorateHoverMarkdown } from '../hover-card';
+import { KIND_ICONS, decorateHoverMarkdown, prepareHoverCard } from '../hover-card';
 
 describe('decorateHoverMarkdown', () => {
   it('prefixes a known kind chip with its codicon', () => {
@@ -60,5 +60,63 @@ describe('decorateHoverMarkdown', () => {
       decorateHoverMarkdown(`\`namespace\`${tail}`),
       `$(symbol-namespace) \`namespace\`${tail}`,
     );
+  });
+});
+
+describe('prepareHoverCard', () => {
+  const documentUri = 'file:///workspace/study.pyne';
+
+  it('prefixes a kind chip and points relative links at the document', () => {
+    const card = '`function`\n\n```pinescript\nta.sma(close, 14)\n```\n';
+    assert.deepEqual(
+      prepareHoverCard({ markdown: card, icons: true, documentUri }),
+      {
+        value: `$(symbol-function) ${card}`,
+        supportThemeIcons: true,
+        isTrusted: false,
+        supportHtml: false,
+        baseUri: documentUri,
+      },
+    );
+  });
+
+  it('leaves the body plain when icons are off', () => {
+    const card = '`function`\n\nBody';
+    const parts = prepareHoverCard({ markdown: card, icons: false, documentUri });
+    assert.equal(parts.value, card);
+    assert.equal(parts.supportThemeIcons, true);
+    assert.equal(parts.baseUri, documentUri);
+  });
+
+  it('does not turn trust or HTML on', () => {
+    const parts = prepareHoverCard({
+      markdown: '[Run](command:pynescript.formatDocument)',
+      icons: true,
+      documentUri,
+    });
+    assert.equal(parts.isTrusted, false);
+    assert.equal(parts.supportHtml, false);
+    assert.equal(parts.value, '[Run](command:pynescript.formatDocument)');
+  });
+
+  it('keeps trust and HTML the source card already set', () => {
+    const trust = { enabledCommands: ['pynescript.formatDocument'] as const };
+    const parts = prepareHoverCard({
+      markdown: '`function`\n\nBody',
+      icons: true,
+      isTrusted: trust,
+      supportHtml: true,
+      baseUri: 'file:///workspace/docs/',
+      documentUri,
+    });
+    assert.deepEqual(parts.isTrusted, trust);
+    assert.equal(parts.supportHtml, true);
+    assert.equal(parts.baseUri, 'file:///workspace/docs/');
+  });
+
+  it('omits baseUri when neither source nor document has one', () => {
+    const parts = prepareHoverCard({ markdown: 'Body', icons: false });
+    assert.equal(parts.baseUri, undefined);
+    assert.equal(parts.isTrusted, false);
   });
 });

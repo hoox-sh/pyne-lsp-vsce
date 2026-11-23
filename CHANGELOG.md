@@ -4,6 +4,10 @@ All notable changes to pyne are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **Settings that a normal install does not need stay hidden.** Launch command, extra pip and MCP paths, backend URL plumbing, Pro toggle, and LSP trace stay out of the Settings editor unless you have already changed them. Color, diagnostics, hover, formatting, and the language-server switch stay visible.
+
 ## [0.6.1] — 2026-11-16
 
 ### Changed

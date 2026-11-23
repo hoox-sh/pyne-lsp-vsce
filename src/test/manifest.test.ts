@@ -532,6 +532,41 @@ describe('grammar and themes', () => {
       assert.ok(sem.series, `${theme.label} missing semanticTokenColors.series`);
       assert.ok(sem.simple, `${theme.label} missing semanticTokenColors.simple`);
       assert.notEqual(sem.series, sem.simple, `${theme.label} series and simple share a color`);
+      assert.notEqual(sem.string, sem.number, `${theme.label} string and number share a color`);
+      assert.notEqual(sem.function, sem.type, `${theme.label} function and type share a color`);
+    }
+  });
+
+  it('colors Pine qualifiers, strings, and numbers apart', () => {
+    const themes = pkg.contributes.themes as Array<{ path: string; label: string }>;
+    const foreground = (rules: Array<{ scope: string | string[]; settings?: { foreground?: string } }>, scope: string) => {
+      for (const rule of rules) {
+        const names = Array.isArray(rule.scope) ? rule.scope : [rule.scope];
+        if (names.includes(scope)) return rule.settings?.foreground;
+      }
+      return undefined;
+    };
+    for (const theme of themes) {
+      const json = JSON.parse(fs.readFileSync(path.join(EXT_ROOT, theme.path), 'utf8')) as {
+        colors?: Record<string, string>;
+        tokenColors?: Array<{ scope: string | string[]; settings?: { foreground?: string } }>;
+      };
+      const rules = json.tokenColors ?? [];
+      const series = foreground(rules, 'storage.type.qualifier.series');
+      const simple = foreground(rules, 'storage.type.qualifier.simple');
+      const strings = foreground(rules, 'string');
+      const numbers = foreground(rules, 'constant.numeric');
+      const directive = foreground(rules, 'keyword.control.directive');
+      const comment = foreground(rules, 'comment');
+      assert.ok(series && simple && series !== simple, `${theme.label} series/simple qualifiers`);
+      assert.ok(strings && numbers && strings !== numbers, `${theme.label} string/number`);
+      assert.ok(directive && comment && directive !== comment, `${theme.label} annotation directive`);
+      const colors = json.colors ?? {};
+      assert.notEqual(
+        colors['textLink.foreground'],
+        colors['textPreformat.foreground'],
+        `${theme.label} hover link and kind chip share a color`,
+      );
     }
   });
 });

@@ -69,3 +69,47 @@ export function decorateHoverMarkdown(markdown: string): string | undefined {
   if (!icon) return undefined;
   return `$(${icon}) ${markdown}`;
 }
+
+/** Trust copied from an existing card. This module never turns trust on. */
+export type HoverTrust = boolean | { readonly enabledCommands: readonly string[] };
+
+export interface HoverCardInput {
+  markdown: string;
+  /** When false, the kind chip stays plain text. */
+  icons: boolean;
+  isTrusted?: HoverTrust;
+  supportHtml?: boolean;
+  /** Base the client already resolved. Wins over `documentUri`. */
+  baseUri?: string;
+  /** Document the hover belongs to. Relative links resolve against it. */
+  documentUri?: string;
+}
+
+/**
+ * Flags for a VS Code `MarkdownString` hover.
+ *
+ * Theme icons are always enabled so a codicon renders. Command links stay
+ * disabled unless the source card was already trusted. HTML stays off unless
+ * the source card already enabled the safe subset. `baseUri` falls back to
+ * the document so workspace-relative images and links resolve.
+ */
+export interface HoverCardParts {
+  value: string;
+  supportThemeIcons: true;
+  isTrusted: HoverTrust;
+  supportHtml: boolean;
+  baseUri?: string;
+}
+
+/** Shape one hover card. Does not widen trust or turn HTML on. */
+export function prepareHoverCard(input: HoverCardInput): HoverCardParts {
+  const decorated = input.icons ? decorateHoverMarkdown(input.markdown) : undefined;
+  const baseUri = input.baseUri || input.documentUri || undefined;
+  return {
+    value: decorated ?? input.markdown,
+    supportThemeIcons: true,
+    isTrusted: input.isTrusted ?? false,
+    supportHtml: input.supportHtml === true,
+    ...(baseUri ? { baseUri } : {}),
+  };
+}

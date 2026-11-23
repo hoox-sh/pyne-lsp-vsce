@@ -18,7 +18,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import * as fs from 'fs';
-import { Hover, MarkdownString, type MarkedString, commands, window, workspace } from 'vscode';
+import {
+  Hover,
+  MarkdownString,
+  type MarkedString,
+  type Uri,
+  commands,
+  window,
+  workspace,
+} from 'vscode';
 import {
   LanguageClient,
   LanguageClientOptions,
@@ -36,7 +44,7 @@ import {
   legendFromCapabilities,
   serverPreservesComments,
 } from './format-guard';
-import { decorateHoverMarkdown } from './hover-card';
+import { prepareHoverCard } from './hover-card';
 import { commandOnPath, handleMissingServer, installLanguageServer, pythonCanImportLangserver } from './install';
 import { log, logDebug, logError, logSection, logWarn, lspTraceChannel, setStatus } from './log';
 import { state } from './state';
@@ -165,6 +173,33 @@ function toMarkdownString(item: MarkdownString | MarkedString): MarkdownString {
   return new MarkdownString('```' + item.language + '\n' + item.value + '\n```');
 }
 
+/**
+ * Apply the hover-card rules to one content block.
+ *
+ * Theme icons render, relative links use the document as `baseUri`, and an
+ * untrusted card cannot gain command links or HTML.
+ */
+function applyHoverCard(
+  item: MarkdownString | MarkedString,
+  documentUri: Uri,
+  icons: boolean,
+): MarkdownString {
+  const markdown = toMarkdownString(item);
+  const parts = prepareHoverCard({
+    markdown: markdown.value,
+    icons,
+    isTrusted: markdown.isTrusted,
+    supportHtml: markdown.supportHtml,
+    baseUri: markdown.baseUri?.toString(),
+    documentUri: documentUri.toString(),
+  });
+  const next = new MarkdownString(parts.value, true);
+  next.isTrusted = parts.isTrusted;
+  next.supportHtml = parts.supportHtml;
+  next.baseUri = markdown.baseUri ?? documentUri;
+  return next;
+}
+
 export function buildClientOptions(): LanguageClientOptions {
   return {
     documentSelector: [
@@ -232,23 +267,16 @@ export function buildClientOptions(): LanguageClientOptions {
       // Returning an empty/null result short-circuits the request; calling
       // `next(...)` forwards to pyne-lsp.
       provideHover(document, position, token, next) {
-        if (!settingOn('hover.enabled')) {
+        if (!settingOn('hover.enabled') || token.isCancellationRequested) {
           return null;
         }
         return Promise.resolve(next(document, position, token)).then((hover) => {
-          if (!hover || !settingOn('hover.icons')) return hover;
-          let changed = false;
-          const decorated = hover.contents.map((item) => {
-            const markdown = toMarkdownString(item);
-            const value = decorateHoverMarkdown(markdown.value);
-            if (!value) return markdown;
-            changed = true;
-            const nextMarkdown = new MarkdownString(value, true);
-            nextMarkdown.isTrusted = markdown.isTrusted;
-            nextMarkdown.supportHtml = markdown.supportHtml;
-            return nextMarkdown;
-          });
-          return changed ? new Hover(decorated, hover.range) : hover;
+          if (token.isCancellationRequested || !hover) return null;
+          const icons = settingOn('hover.icons');
+          const contents = hover.contents.map((item) =>
+            applyHoverCard(item, document.uri, icons),
+          );
+          return new Hover(contents, hover.range);
         });
       },
       provideSignatureHelp(document, position, context, token, next) {

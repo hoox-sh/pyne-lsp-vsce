@@ -216,12 +216,14 @@
           "pynescript.lsp.command": {
             "type": "string",
             "default": "auto",
-            "markdownDescription": "How to launch `pyne-lsp`. `auto` tries `pyne-lsp`, then `pynescript-lsp` on `PATH`, then `python -m pynescript.langserver`. Use an absolute path for a custom binary, or `docker` to run the GHCR image with `#pynescript.lsp.args#`. `${workspaceFolder}` is expanded."
+            "markdownDescription": "How to launch `pyne-lsp`. `auto` tries `pyne-lsp`, then `pynescript-lsp` on `PATH`, then `python -m pynescript.langserver`. Use an absolute path for a custom binary, or `docker` to run the GHCR image with `#pynescript.lsp.args#`. `${workspaceFolder}` is expanded.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           },
           "pynescript.lsp.python": {
             "type": "string",
             "default": "python3",
-            "markdownDescription": "Python interpreter used by `auto` when no `pyne-lsp` or `pynescript-lsp` executable is on `PATH`. It must have `pip install \"hoox-pyne[lsp]\"`."
+            "markdownDescription": "Python interpreter used by `auto` when no `pyne-lsp` or `pynescript-lsp` executable is on `PATH`. It must have `pip install \"hoox-pyne[lsp]\"`.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           },
           "pynescript.lsp.args": {
             "type": "array",
@@ -229,7 +231,8 @@
               "type": "string"
             },
             "default": [],
-            "markdownDescription": "Extra arguments appended to the language server process. With `\"docker\"`, these are the `docker run` arguments."
+            "markdownDescription": "Extra arguments appended to the language server process. With `\"docker\"`, these are the `docker run` arguments.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           },
           "pynescript.trace.server": {
             "type": "string",
@@ -246,7 +249,8 @@
               "Log compact request/response traffic.",
               "Log full request/response payloads (may be large)."
             ],
-            "markdownDescription": "Trace LSP traffic between the extension and `pyne-lsp` into the **PYNE Language Server** output channel. Applies live; no restart needed."
+            "markdownDescription": "Trace LSP traffic between the extension and `pyne-lsp` into the **PYNE Language Server** output channel. Applies live; no restart needed.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. Use **PYNE: Show Language Server Output** first."
           }
         }
       },
@@ -297,7 +301,8 @@
           "pynescript.diagnostics.severity": {
             "type": "object",
             "default": {},
-            "markdownDescription": "Remap diagnostic severity by lint-code prefix, e.g. `{\"W\": \"Hint\"}` renders `W001`-style warnings as hints, and `{\"S\": \"Information\"}` covers `S003` / `S004`. Allowed values: `Error`, `Warning`, `Information`, `Hint`."
+            "markdownDescription": "Remap diagnostic severity by lint-code prefix, e.g. `{\"W\": \"Hint\"}` renders `W001`-style warnings as hints, and `{\"S\": \"Information\"}` covers `S003` / `S004`. Allowed values: `Error`, `Warning`, `Information`, `Hint`.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           },
           "pynescript.diagnostics.style": {
             "type": "boolean",
@@ -392,12 +397,14 @@
           "pynescript.mcp.command": {
             "type": "string",
             "default": "auto",
-            "markdownDescription": "MCP server executable. `auto` prefers the Python used for the language server (validated by import), then `pyne-mcp` on `PATH`. Set an absolute path to override."
+            "markdownDescription": "MCP server executable. `auto` prefers the Python used for the language server (validated by import), then `pyne-mcp` on `PATH`. Set an absolute path to override.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           },
           "pynescript.mcp.python": {
             "type": "string",
             "default": "",
-            "markdownDescription": "Python interpreter used when `pynescript.mcp.command` is `auto`. Tried before `pyne-mcp` on `PATH`; falls back to `pynescript.lsp.python`."
+            "markdownDescription": "Python interpreter used when `pynescript.mcp.command` is `auto`. Tried before `pyne-mcp` on `PATH`; falls back to `pynescript.lsp.python`.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           }
         }
       },
@@ -417,12 +424,14 @@
           "pynescript.install.package": {
             "type": "string",
             "default": "hoox-pyne[lsp]",
-            "markdownDescription": "pip requirement installed by **PYNE: Install Language Server**."
+            "markdownDescription": "pip requirement installed by **PYNE: Install Language Server**.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           },
           "pynescript.install.python": {
             "type": "string",
             "default": "",
-            "markdownDescription": "Python interpreter used for `pip install` and as a fallback server launcher. Empty = `#pynescript.lsp.python#`, then `python3`, `python`, `py`."
+            "markdownDescription": "Python interpreter used for `pip install` and as a fallback server launcher. Empty = `#pynescript.lsp.python#`, then `python3`, `python`, `py`.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           },
           "pynescript.install.args": {
             "type": "array",
@@ -430,17 +439,20 @@
               "type": "string"
             },
             "default": [],
-            "markdownDescription": "Extra arguments for `pip install`, e.g. `[\"--no-cache-dir\"]`."
+            "markdownDescription": "Extra arguments for `pip install`, e.g. `[\"--no-cache-dir\"]`.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           },
           "pynescript.install.createVenv": {
             "type": "boolean",
             "default": true,
-            "description": "Create an isolated virtualenv in extension storage when the system Python is externally managed (PEP 668)."
+            "description": "Create an isolated virtualenv in extension storage when the system Python is externally managed (PEP 668).",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           },
           "pynescript.install.venv": {
             "type": "string",
             "default": "",
-            "description": "Explicit virtualenv directory to create or reuse for the language server. Empty = automatic (extension storage) when needed."
+            "description": "Explicit virtualenv directory to create or reuse for the language server. Empty = automatic (extension storage) when needed.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           }
         }
       },
@@ -450,32 +462,38 @@
           "pynescript.pro.enabled": {
             "type": "boolean",
             "default": false,
-            "markdownDescription": "Enable hosted Pro features (pynescript.online). Local **Smoke /run (one bar)** does not need this. Chart run belongs to AXIS (**AXIS: Run Script**), not this setting. The Pro API key is **not** a setting — use **PYNE: Set Pro API Key** (SecretStorage)."
+            "markdownDescription": "Enable hosted Pro features (pynescript.online). Local **Smoke /run (one bar)** does not need this. Chart run belongs to AXIS (**AXIS: Run Script**), not this setting. The Pro key is **not** a setting — use **PYNE: Set Pro API Key** (SecretStorage).",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. Chart runs use **AXIS: Choose How to Run**."
           },
           "pynescript.backend.url": {
             "type": "string",
             "default": "http://127.0.0.1:5002",
-            "markdownDescription": "Self-hosted backend base URL without the `/run` suffix, e.g. `http://127.0.0.1:5002`."
+            "markdownDescription": "Self-hosted backend base URL without the `/run` suffix, e.g. `http://127.0.0.1:5002`.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. Chart runs use **AXIS: Choose How to Run**."
           },
           "pynescript.backend.useHosted": {
             "type": "boolean",
             "default": false,
-            "markdownDescription": "Use the hosted `pynescript.online` backend instead of `#pynescript.backend.url#`."
+            "markdownDescription": "Use the hosted `pynescript.online` backend instead of `#pynescript.backend.url#`.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. Chart runs use **AXIS: Choose How to Run**."
           },
           "pynescript.backend.hostedUrl": {
             "type": "string",
             "default": "https://pynescript.online",
-            "markdownDescription": "Hosted backend base URL used when `#pynescript.backend.useHosted#` is enabled."
+            "markdownDescription": "Hosted backend base URL used when `#pynescript.backend.useHosted#` is enabled.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. Chart runs use **AXIS: Choose How to Run**."
           },
           "pynescript.backend.package": {
             "type": "string",
             "default": "hoox-pyne[pro,lsp]",
-            "markdownDescription": "pip requirement installed by **PYNE: Install Backend (Pro API)**."
+            "markdownDescription": "pip requirement installed by **PYNE: Install Backend (Pro API)**.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           },
           "pynescript.backend.path": {
             "type": "string",
             "default": "",
-            "description": "Path to a PYNE checkout containing `backend/app.py`, used by **PYNE: Start Backend**. Empty = first workspace folder."
+            "description": "Path to a PYNE checkout containing `backend/app.py`, used by **PYNE: Start Backend**. Empty = first workspace folder.",
+            "markdownDeprecationMessage": "Hidden unless you have already changed it. A normal PYNE install does not need this."
           }
         }
       }

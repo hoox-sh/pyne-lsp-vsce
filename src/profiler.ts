@@ -36,6 +36,7 @@ import {
   OverviewRulerLane,
   Range,
   ThemeColor,
+  type Uri,
   window,
   workspace,
   type DecorationOptions,
@@ -44,8 +45,8 @@ import {
   type TextEditorDecorationType,
 } from 'vscode';
 import { COMMANDS } from './commands';
-import { cfg } from './config';
-import { decorateHoverMarkdown } from './hover-card';
+import { cfg, settingOn } from './config';
+import { prepareHoverCard } from './hover-card';
 import { isPineDocument } from './language';
 import { log, logDebug } from './log';
 import {
@@ -114,7 +115,11 @@ export function clearProfile(showMessage = true): void {
   }
 }
 
-function hoverFor(lineNo: number, stat: { ms: number; execs: number; pct: number }): MarkdownString {
+function hoverFor(
+  lineNo: number,
+  stat: { ms: number; execs: number; pct: number },
+  documentUri: Uri,
+): MarkdownString {
   const lines = [
     '`profile`',
     '',
@@ -144,8 +149,15 @@ function hoverFor(lineNo: number, stat: { ms: number; execs: number; pct: number
     lines.push('', phases);
   }
   const card = lines.join('\n');
-  const md = new MarkdownString(decorateHoverMarkdown(card) ?? card, true);
+  const parts = prepareHoverCard({
+    markdown: card,
+    icons: settingOn('hover.icons'),
+    documentUri: documentUri.toString(),
+  });
+  const md = new MarkdownString(parts.value, true);
   md.isTrusted = false;
+  md.supportHtml = false;
+  md.baseUri = documentUri;
   return md;
 }
 
@@ -174,7 +186,7 @@ function render(editor: TextEditor): number {
     const line = doc.lineAt(lineNo - 1);
     const range = new Range(line.lineNumber - 1, 0, line.lineNumber - 1, 0);
     const isHot = hot.has(lineNo);
-    const hover = hoverFor(lineNo, stat);
+    const hover = hoverFor(lineNo, stat, doc.uri);
     chips.push({
       range,
       hoverMessage: hover,
