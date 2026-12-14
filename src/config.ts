@@ -105,7 +105,6 @@ export const DIAGNOSTIC_SETTING_KEYS = [
   'install.createVenv',
   'logging.level',
   'trace.server',
-  'syntaxHighlighting',
 ] as const;
 
 /** Read every diagnostic setting once (no secrets — the Pro key is SecretStorage). */

@@ -133,24 +133,14 @@
     ],
     "themes": [
       {
-        "label": "AXIS Void",
+        "label": "HOOX AXIS",
         "uiTheme": "vs-dark",
-        "path": "./themes/axis-void-color-theme.json"
+        "path": "./themes/hoox-axis-dark-color-theme.json"
       },
       {
-        "label": "Hoox Signal",
-        "uiTheme": "vs-dark",
-        "path": "./themes/hoox-signal-color-theme.json"
-      },
-      {
-        "label": "PYNE Volt",
-        "uiTheme": "vs-dark",
-        "path": "./themes/pyne-volt-color-theme.json"
-      },
-      {
-        "label": "AXIS Day",
+        "label": "HOOX AXIS Light",
         "uiTheme": "vs",
-        "path": "./themes/axis-day-color-theme.json"
+        "path": "./themes/hoox-axis-light-color-theme.json"
       }
     ],
     "configurationDefaults": {
@@ -183,28 +173,6 @@
       }
     },
     "configuration": [
-      {
-        "title": "PYNE: Appearance",
-        "properties": {
-          "pynescript.syntaxHighlighting": {
-            "type": "string",
-            "enum": [
-              "none",
-              "void",
-              "signal",
-              "volt"
-            ],
-            "default": "void",
-            "markdownDescription": "Pine token palette for the TextMate grammar and language-server semantic tokens. Independent of the workbench color theme; select `none` to inherit the active theme's colors.",
-            "enumDescriptions": [
-              "None — inherit the active theme's Pine colors.",
-              "AXIS Void — periwinkle and grey tokens.",
-              "Hoox Signal — signal-orange and grey tokens.",
-              "PYNE Volt — lime and grey tokens."
-            ]
-          }
-        }
-      },
       {
         "title": "PYNE: Language Server",
         "properties": {
@@ -661,12 +629,6 @@
         "description": "Install or upgrade hoox-pyne[lsp] with pip"
       },
       {
-        "command": "pynescript.selectSyntax",
-        "title": "Select Syntax Highlighting",
-        "category": "PYNE",
-        "description": "Choose AXIS Void, Hoox Signal, PYNE Volt, or inherit the active theme"
-      },
-      {
         "command": "pynescript.installBackend",
         "title": "Install Backend (Pro API)",
         "category": "PYNE",
@@ -783,9 +745,6 @@
           "command": "pynescript.installLanguageServer"
         },
         {
-          "command": "pynescript.selectSyntax"
-        },
-        {
           "command": "pynescript.installBackend"
         },
         {
@@ -831,7 +790,7 @@
     "package": "npm run compile && node -e \"const v=require('./package.json').version; require('child_process').execSync('npx --yes @vscode/vsce package --no-dependencies --no-git-tag-version --out pyne-vscode-'+v+'.vsix',{stdio:'inherit'})\"",
     "lint": "eslint src",
     "test": "npx tsc -p . && npm run compile && node out/test/runTest.js",
-    "test:unit": "tsc -p ./ --noEmit && tsc -p ./ && node --test out/test/manifest.test.js out/test/secrets.test.js out/test/lookahead.test.js out/test/links.test.js out/test/syntax-palette.test.js out/test/diagnostics.test.js out/test/format-guard.test.js out/test/hover-card.test.js",
+    "test:unit": "tsc -p ./ --noEmit && tsc -p ./ && node --test out/test/manifest.test.js out/test/secrets.test.js out/test/lookahead.test.js out/test/links.test.js out/test/diagnostics.test.js out/test/format-guard.test.js out/test/hover-card.test.js",
     "edh": "npm run compile && node ./scripts/edh.mjs",
     "test:edh": "npm run compile:tests && node ./scripts/edh.mjs --test"
   },

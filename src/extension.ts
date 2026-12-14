@@ -80,7 +80,6 @@ import {
   setProKey,
 } from './secrets';
 import { state } from './state';
-import { applyPyneSyntax, themeChoices } from './syntax';
 
 export { COMMANDS } from './commands';
 export { resolveLspLaunch } from './lsp';
@@ -180,23 +179,6 @@ function registerCommands(context: ExtensionContext): void {
   context.subscriptions.push(
     commands.registerCommand(COMMANDS.testBackend, async () => {
       await testBackend();
-    }),
-  );
-
-  context.subscriptions.push(
-    commands.registerCommand(COMMANDS.selectSyntax, async () => {
-      const pick = await window.showQuickPick(themeChoices(), {
-        placeHolder: 'Select a Pine syntax highlighting palette (None = active theme)',
-        matchOnDescription: true,
-      });
-      if (!pick) {
-        return;
-      }
-      await workspace
-        .getConfiguration('pynescript')
-        .update('syntaxHighlighting', pick.id, ConfigurationTarget.Global);
-      await applyPyneSyntax();
-      void window.showInformationMessage(`PYNE syntax highlighting: ${pick.label}.`);
     }),
   );
 
@@ -638,12 +620,6 @@ export async function activate(context: ExtensionContext): Promise<void> {
 
   context.subscriptions.push(
     workspace.onDidChangeConfiguration(async (e) => {
-      if (
-        e.affectsConfiguration('pynescript.syntaxHighlighting') ||
-        e.affectsConfiguration('workbench.colorTheme')
-      ) {
-        await applyPyneSyntax();
-      }
       if (e.affectsConfiguration('pynescript.inlayHints.parameters')) {
         await syncInlayEditor();
       }
@@ -697,7 +673,6 @@ export async function activate(context: ExtensionContext): Promise<void> {
   };
 
   await syncInlayEditor();
-  await applyPyneSyntax();
 
   if (
     workspace.textDocuments.some(isPineDocument) ||

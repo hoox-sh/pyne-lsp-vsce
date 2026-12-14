@@ -26,6 +26,8 @@ All notable changes to pyne are documented here.
 
 ### Changed
 
+- **One theme pair across the stack.** The extension now ships exactly the two AXIS themes — **HOOX AXIS** (dark) and **HOOX AXIS Light** (light) — byte-identical to the files in AXIS IDE (`themes/hoox-axis-*-color-theme.json`). AXIS Void, Hoox Signal, PYNE Volt, and AXIS Day are removed, and the separate `pynescript.syntaxHighlighting` palette override (and **PYNE: Select Syntax Highlighting**) is gone: Pine colors come from the selected theme, exactly like AXIS IDE. The shared themes also gained the language-server chrome (hover, suggest, peek, inlay hints, ghost text) and the grammar's `series` / `simple` qualifier scopes, so PYNE hover cards and semantic tokens read the same under either theme.
+
 - **Settings that a normal install does not need stay hidden.** Launch command, extra pip and MCP paths, backend URL plumbing, Pro toggle, and LSP trace stay out of the Settings editor unless you have already changed them. Color, diagnostics, hover, formatting, and the language-server switch stay visible.
 
 ## [0.6.1] — 2026-11-16

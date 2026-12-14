@@ -46,8 +46,7 @@ Legend: ✅ supported · ⚠️ partial / conditional · ❌ not available · �
 | Functionality | Hosted Pro (key) | Self-hosted local | Self-hosted remote | Self-hosted edge | No backend |
 | --- | --- | --- | --- | --- | --- |
 | Pine grammar highlighting (`.pyne` / `.pine` / `.psc` → language id `pinescript`) | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Color themes (`pyne-volt`, `hoox-signal`, `axis-void`, light `axis-day`) | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **PYNE: Select Syntax Highlighting** (`none` / `void` / `signal` / `volt`) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Color themes (dark `hoox-axis`, light `hoox-axis-light` — synced with AXIS IDE) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Snippets (declaration + builtin) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Diagnostics — parse + lint (pull + push) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Diagnostics — style / semantic (opt-in) | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -120,10 +119,6 @@ credentials.
   0.5.3+): the server never annotates declarations. Parameter-name hints remain
   but default **off** (`pynescript.inlayHints.parameters` and `[pinescript]
   editor.inlayHints.enabled`).
-- **PYNE: Select Syntax Highlighting** is local (Pine-scoped TextMate /
-  semantic-token rules on the global token color customizations; VS Code
-  rejects a language override for that setting). It works in every
-  deployment mode, including no backend.
 - `PYNE: Smoke /run (one bar)` sends the full script plus a **single** synthetic
   OHLCV bar (`mode: auto`) to the configured backend — hosted, local, remote, or
   edge. That is a compile/execute smoke test. **AXIS: Run Script** owns history

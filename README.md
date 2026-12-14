@@ -154,13 +154,13 @@ git tag v0.5.7 && git push origin main --tags
 | **Line profiler** | `PYNE: Toggle Line Profiler` → next one-bar smoke sends `profiler: true` and paints a `%` chip at the start of each executed line, a hot-line accent for the top 3, and a hover card with ms / execs / share (AXIS-style gutter look); editing the buffer clears it |
 | **Backend** | `PYNE: Install Backend (Pro API)`, `PYNE: Start Backend`, `PYNE: Test Backend Connection` |
 | **PYNE MCP (recommended)** | Agent-mode tools for Copilot / Claude / Cursor via `pyne-mcp` |
-| **Themes** | **AXIS Void / Hoox Signal / PYNE Volt** (dark) and **AXIS Day** (light) — token colors for this grammar |
+| **Themes** | **HOOX AXIS** (dark) and **HOOX AXIS Light** (light) — token colors for this grammar, the same theme files AXIS IDE ships |
 
 Every LSP feature above has a `pynescript.<feature>.enabled` setting and a `PYNE: Toggle <Feature>` palette command, so you can turn individual features off without restarting the server.
 
 ## Screenshots
 
-Captured in VS Code with the **AXIS Void** theme (the light shot uses **AXIS Day**). The language server is `pyne-lsp` from `hoox-pyne[lsp]`.
+Captured in VS Code with the earlier **AXIS Void** theme (the light shot uses **AXIS Day**); the extension now ships **HOOX AXIS** / **HOOX AXIS Light**, the same theme files as AXIS IDE. The language server is `pyne-lsp` from `hoox-pyne[lsp]`.
 
 ### Syntax highlighting
 
@@ -218,7 +218,7 @@ Parameter names on `ta.rsi` and `input.int` (`PYNE: Toggle Inlay Hints`, off by 
 
 ![PYNE command palette](docs/screenshots/commands.png)
 
-### AXIS Day
+### AXIS Day (earlier light theme)
 
 The light theme uses the same Pine scopes, with token colors darkened so they stay readable on paper.
 
@@ -265,11 +265,7 @@ Register `pyne-mcp` in `.vscode/mcp.json` for agent-mode tool access. See [PYNE 
 
 ### Appearance
 
-| Key | Default | Notes |
-| --- | --- | --- |
-| `pynescript.syntaxHighlighting` | `void` | Pine token palette: `none` / `void` / `signal` / `volt`. Independent of the workbench theme. |
-
-The contributed themes (**AXIS Void**, **Hoox Signal**, **PYNE Volt**, **AXIS Day**) are selected from VS Code's own Color Theme picker; the extension never switches your workbench theme. On those themes the matching token colors come from the theme itself, so the dark default palette is not painted over AXIS Day.
+The extension contributes two color themes — **HOOX AXIS** (dark) and **HOOX AXIS Light** (light) — with token colors for the PYNE grammar and the language-server semantic tokens (`series` / `simple`). They are the same theme files AXIS IDE ships. Pick either with **Preferences: Color Theme**; the extension never switches your workbench theme.
 
 ### Language server
 
@@ -385,7 +381,6 @@ Then run **PYNE: Set Pro API Key** (SecretStorage; never `settings.json`).
 | **PYNE: Install Backend (Pro API)** | `pip install hoox-pyne[pro,lsp]` |
 | **PYNE: Start Backend** | `python -m backend.app` from a checkout |
 | **PYNE: Test Backend Connection** | Ping `/health` |
-| **PYNE: Select Syntax Highlighting** | Choose `none` / `void` / `signal` / `volt` |
 | **PYNE: Toggle …** | One toggle per feature (diagnostics, completion, hover, inlay hints, …) |
 
 ## Repository layout
@@ -395,7 +390,7 @@ src/                 TypeScript host (extension, lsp, config, install, backend, 
 src/test/            manifest + extension-host tests
 syntaxes/            TextMate grammar
 snippets/            Pine snippets
-themes/              AXIS Void / Hoox Signal / PYNE Volt color themes
+themes/              HOOX AXIS / HOOX AXIS Light color themes (synced with AXIS IDE)
 media/               Icons and brand header
 scripts/edh.mjs      Extension Development Host launcher
 examples/            Sample .pine script for the dev host

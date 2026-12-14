@@ -59,7 +59,6 @@ const EXPECTED_COMMANDS = [
   'pynescript.installBackend',
   'pynescript.startBackend',
   'pynescript.testBackend',
-  'pynescript.selectSyntax',
   'pynescript.secrets.setProKey',
   'pynescript.secrets.clearProKey',
 ];
@@ -106,7 +105,6 @@ const EXPECTED_SETTINGS = [
   'pynescript.install.args',
   'pynescript.install.createVenv',
   'pynescript.install.venv',
-  'pynescript.syntaxHighlighting',
 ];
 
 suite('PYNE Extension Structure', () => {
@@ -208,7 +206,6 @@ suite('PYNE Extension Activation', () => {
     assert.strictEqual(config.get('install.autoPrompt'), true);
     assert.strictEqual(config.get('install.package'), 'hoox-pyne[lsp]');
     assert.strictEqual(config.get('install.createVenv'), true);
-    assert.strictEqual(config.get('syntaxHighlighting'), 'void');
   });
 
   test('toggle commands change their settings', async () => {

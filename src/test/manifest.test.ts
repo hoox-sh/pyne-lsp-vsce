@@ -75,7 +75,6 @@ const EXPECTED_COMMANDS = [
   'pynescript.installBackend',
   'pynescript.startBackend',
   'pynescript.testBackend',
-  'pynescript.selectSyntax',
   'pynescript.secrets.setProKey',
   'pynescript.secrets.clearProKey',
 ];
@@ -114,17 +113,6 @@ describe('commands', () => {
       assert.ok(commandIds.includes(id), `missing command: ${id}`);
     }
     assert.ok(!commandIds.includes('pynescript.selectTheme'), 'selectTheme must not be contributed');
-  });
-
-  it('contributes selectSyntax', () => {
-    const entry = commands.find((c) => c.command === 'pynescript.selectSyntax');
-    assert.ok(entry, 'pynescript.selectSyntax is not in contributes.commands');
-    assert.equal(entry.title, 'Select Syntax Highlighting');
-    assert.equal(entry.category, 'PYNE');
-    assert.equal(
-      entry.description,
-      'Choose AXIS Void, Hoox Signal, PYNE Volt, or inherit the active theme',
-    );
   });
 
   it('has no duplicate command ids', () => {
@@ -454,12 +442,17 @@ describe('grammar and themes', () => {
     assert.ok(!comments.includes('number-sign'), 'Pine has no # line comments');
   });
 
-  it('ships four themes on disk, including a light variant', () => {
+  it('ships the two HOOX AXIS themes synced with AXIS IDE', () => {
     const themes = pkg.contributes.themes as Array<{ path: string; label: string; uiTheme?: string }>;
-    assert.equal(themes.length, 4, `expected 4 themes, got ${themes.length}`);
-    const day = themes.find((theme) => theme.label === 'AXIS Day');
-    assert.ok(day, 'AXIS Day light theme');
-    assert.equal(day.uiTheme, 'vs');
+    assert.equal(themes.length, 2, `expected 2 themes, got ${themes.length}`);
+    const labels = themes.map((theme) => theme.label).sort();
+    assert.deepEqual(labels, ['HOOX AXIS', 'HOOX AXIS Light']);
+    const dark = themes.find((theme) => theme.label === 'HOOX AXIS');
+    const light = themes.find((theme) => theme.label === 'HOOX AXIS Light');
+    assert.equal(dark?.uiTheme, 'vs-dark');
+    assert.equal(light?.uiTheme, 'vs');
+    assert.equal(dark?.path, './themes/hoox-axis-dark-color-theme.json');
+    assert.equal(light?.path, './themes/hoox-axis-light-color-theme.json');
     for (const theme of themes) {
       assert.ok(fs.existsSync(path.join(EXT_ROOT, theme.path)), theme.path);
     }
@@ -552,11 +545,11 @@ describe('grammar and themes', () => {
         tokenColors?: Array<{ scope: string | string[]; settings?: { foreground?: string } }>;
       };
       const rules = json.tokenColors ?? [];
-      const series = foreground(rules, 'storage.type.qualifier.series');
-      const simple = foreground(rules, 'storage.type.qualifier.simple');
+      const series = foreground(rules, 'storage.type.qualifier.series.pinescript');
+      const simple = foreground(rules, 'storage.type.qualifier.simple.pinescript');
       const strings = foreground(rules, 'string');
       const numbers = foreground(rules, 'constant.numeric');
-      const directive = foreground(rules, 'keyword.control.directive');
+      const directive = foreground(rules, 'keyword.control.directive.pinescript');
       const comment = foreground(rules, 'comment');
       assert.ok(series && simple && series !== simple, `${theme.label} series/simple qualifiers`);
       assert.ok(strings && numbers && strings !== numbers, `${theme.label} string/number`);
