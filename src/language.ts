@@ -45,18 +45,27 @@ export const PINE_FILE_SUFFIXES = [
   '.psc',
 ] as const;
 
+/** AXIS IDE extension id, used for cross-extension `when` clauses and run scripting. */
 export const AXIS_IDE_EXTENSION_ID = 'hoox-sh.axis-ide';
+
+/** AXIS "Run Script" command id invoked from PYNE Pro/chart flows. */
 export const AXIS_RUN_SCRIPT_COMMAND = 'axis.runScript';
 
+/** True when `languageId` is one of the Pine/PYNE ids we treat as source. */
 export function isPineLanguageId(languageId: string): boolean {
   return (PINE_LANGUAGE_IDS as readonly string[]).includes(languageId);
 }
 
+/** True when `filePath` ends with a Pine/PYNE source suffix. */
 export function isPineFilePath(filePath: string): boolean {
   const base = filePath.toLowerCase().replace(/\\/g, '/').split('/').pop() ?? '';
   return PINE_FILE_SUFFIXES.some((ext) => base.endsWith(ext));
 }
 
+/**
+ * True when a document looks like Pine source, by language id or file path.
+ * Falls back to path inspection so untitled or mislabeled buffers still match.
+ */
 export function isPineDocument(doc: {
   languageId: string;
   fileName?: string;

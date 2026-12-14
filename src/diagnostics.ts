@@ -29,6 +29,10 @@ const VSCODE_SEVERITY: Record<string, number> = {
   Hint: 3,
 };
 
+/**
+ * Render a diagnostic code (string, number, or `{ value }` object) as text.
+ * Returns `''` for anything else so callers can safely prefix-match.
+ */
 export function diagnosticCodeText(code: unknown): string {
   if (typeof code === 'string' || typeof code === 'number') {
     return String(code);
@@ -42,6 +46,11 @@ export function diagnosticCodeText(code: unknown): string {
   return '';
 }
 
+/**
+ * Apply user severity overrides by diagnostic code prefix.
+ * Returns `[]` when diagnostics are disabled, otherwise a mapped copy with
+ * remapped severities for matching prefixes.
+ */
 export function filterDiagnostics<T extends { code?: unknown; severity?: number }>(
   diagnostics: T[],
   options: { enabled: boolean; severity?: Record<string, string> | undefined },
