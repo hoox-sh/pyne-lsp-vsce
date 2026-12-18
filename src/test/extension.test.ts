@@ -112,7 +112,8 @@ suite('PYNE Extension Structure', () => {
     assert.strictEqual(pkg.name, 'pyne');
     assert.strictEqual(pkg.publisher, 'hoox-sh');
     assert.strictEqual(pkg.displayName, 'PYNE Language Support');
-    assert.ok(pkg.version.startsWith('0.5'));
+    assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+    assert.ok(pkg.version.startsWith('0.6'), `expected 0.6.x, got ${pkg.version}`);
   });
 
   test('contributes all expected commands', () => {
