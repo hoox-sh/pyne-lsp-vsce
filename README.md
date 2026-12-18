@@ -20,18 +20,29 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 # PYNE Language Support for VS Code
 
+Syntax highlighting, diagnostics, autocomplete, hover, signature help, semantic tokens, formatting, and Convert to v6 for `.pyne` / `.pine` sources — powered by the PYNE language server.
+
+**0.6.1** · VS Code extension [`hoox-sh.pyne`](https://marketplace.visualstudio.com/items?itemName=hoox-sh.pyne) · [Open VSX](https://open-vsx.org/extension/hoox-sh/pyne) · requires Python + `hoox-pyne[lsp]`
+
 <div align="center">
-  <img src="media/header-tagline.png" alt="HOOX — Distributed by design" width="640" />
+
+<img src="media/header-tagline.png" alt="HOOX — Distributed by design" width="640" />
+
+[![HOOX](https://img.shields.io/badge/HOOX-mesh-f38020?style=flat-square)](https://github.com/hoox-sh/hoox)
+[![PYNE](https://img.shields.io/badge/PYNE-engine-3776ab?style=flat-square)](https://github.com/hoox-sh/pyne)
+[![AXIS](https://img.shields.io/badge/AXIS-chart-5a0fc8?style=flat-square)](https://github.com/hoox-sh/axis)
+[![CI](https://img.shields.io/github/actions/workflow/status/hoox-sh/pyne-lsp-vsce/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/hoox-sh/pyne-lsp-vsce/actions/workflows/ci.yml)
+[![VS Code](https://img.shields.io/badge/VS_Code-1.102%2B-0078d4?style=flat-square&logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/)
+[![tests](https://img.shields.io/badge/tests-node%3Atest-22c55e?style=flat-square)](src/test)
+[![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-6b7280?style=flat-square)](LICENSE)
+
+[hoox.sh](https://hoox.sh) · [hoox.sh/pyne](https://hoox.sh/pyne) · [docs](https://hoox.sh/pyne/docs) · [CHANGELOG.md](CHANGELOG.md)
+
 </div>
 
-**VS Code language support** for **`.pyne`** / **`.pine`** sources — syntax highlighting, diagnostics, autocomplete, hover, signature help, semantic tokens, formatting, Convert to v6, document links, inlay hints, and more. Powered by **[PYNE](https://hoox.sh/pyne)** (`hoox-pyne`).
+This repo is the **VS Code extension (editor client)** for PYNE. **HOOX** is the execution mesh; **PYNE** is the engine; **AXIS** is the chart. It is part of the **[HOOX](https://hoox.sh) open trading stack** — sister products: **[AXIS](https://hoox.sh/axis)** (charting PWA) and **[HOOX](https://hoox.sh)** (edge execution). The language server (`pyne-lsp`), parser, runtime, and Pro API live in [hoox-sh/pyne](https://github.com/hoox-sh/pyne); the extension ships no server — it launches the one installed in your Python environment.
 
-Part of the **[HOOX](https://hoox.sh) open trading stack** — sister products: **[AXIS](https://hoox.sh/axis)** (charting PWA) and **[HOOX](https://hoox.sh)** (edge execution).
-
-> Independent, unofficial extension. **Not** affiliated with, endorsed by, or sponsored by TradingView, Inc.  
-> Pine Script™ and TradingView® are trademarks of TradingView, Inc.
-
-This repo contains the **VS Code client only**. The language server (`pyne-lsp`), parser, runtime, and Pro API live in [hoox-sh/pyne](https://github.com/hoox-sh/pyne). The extension ships no server — it launches the one installed in your Python environment.
+---
 
 ## Install
 
@@ -411,6 +422,33 @@ examples/            Sample .pine script for the dev host
 - **[PYNE docs](https://hoox.sh/pyne/docs)** — end-user and developer guides
 - **[hoox.sh](https://hoox.sh)** — the HOOX stack
 
+---
+
+## Ecosystem
+
+```
+                    https://hoox.sh
+           ┌──────────────┼──────────────┐
+           ▼              ▼              ▼
+         HOOX            PYNE           AXIS
+    (edge execution)  (Pine engine)  (charting UI)
+```
+
+| Product | Role | Docs |
+| --- | --- | --- |
+| **HOOX** | Execution mesh: signal → risk → CEX / DEX hop → notify | [docs.hoox.sh](https://docs.hoox.sh) |
+| **PYNE** | Pine Script™ grammar, AST, dual-engine runtime, LSP, Pro API | [hoox.sh/pyne/docs](https://hoox.sh/pyne/docs) |
+| **AXIS** | Installable charting PWA (Solid + Vite; offline via Pyodide) | [hoox.sh/axis/docs](https://hoox.sh/axis/docs) |
+| **PYNE VS Code extension (this repo)** | Editor client: syntax highlighting, diagnostics, hover, formatting for `.pyne` / `.pine` (`hoox-sh.pyne`) | [hoox.sh/pyne](https://hoox.sh/pyne) |
+
+Satellites: [PyneTS](https://github.com/hoox-sh/pyne-ts), [pyne-worker](https://github.com/hoox-sh/pyne-worker), [pyne-agent-worker](https://github.com/hoox-sh/pyne-agent-worker), [pyne-lsp / pyne-vscode](https://github.com/hoox-sh/pyne-lsp-vsce) (this repo), [axis-plugin-boilerplate](https://github.com/hoox-sh/axis-plugin-boilerplate).
+
+---
+
 ## License
 
-AGPL-3.0-or-later. See [LICENSE](./LICENSE).
+**SPDX:** AGPL-3.0-or-later · Copyright (C) 2024-2026 jango_blockchained · [LICENSE](./LICENSE).
+
+Educational and research use. Trading involves substantial risk of loss. This is not financial advice.
+
+_Pine Script™_ and _TradingView®_ are trademarks of [TradingView, Inc.](https://www.tradingview.com/); _Cloudflare®_ is a trademark of Cloudflare, Inc. PYNE Language Support is an independent, unofficial extension. It is not affiliated with, authorized by, sponsored by, or endorsed by TradingView, Inc. or Cloudflare, Inc.
