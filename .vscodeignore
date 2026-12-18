@@ -19,6 +19,8 @@ package-lock.json
 **/*.vsix
 **/*.md
 !README.md
+!LICENSING.md
+!NOTICE
 **/.DS_Store
 .openorchestrate/**
 .githooks/**

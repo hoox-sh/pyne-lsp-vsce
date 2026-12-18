@@ -1,0 +1,22 @@
+PYNE Language Support — NOTICE
+
+Copyright (C) 2024-2026 jango_blockchained
+
+Repository: https://github.com/hoox-sh/pyne-lsp-vsce
+Package:    hoox-sh.pyne
+
+This product includes software developed by jango_blockchained and
+contributors. It is licensed under the GNU Affero General Public License,
+version 3 or any later version (AGPL-3.0-or-later). See LICENSE for the full
+license text and LICENSING.md for a plain-language summary. This NOTICE file
+itself may be copied verbatim.
+
+Third-party components
+======================
+
+- vscode-languageclient 11.0.0 — MIT License, Copyright (c) Microsoft
+  Corporation. Bundled into out/extension.js.
+
+The pyne-lsp (hoox-pyne) Python language server is a separate package,
+installed separately by the user (pip install "hoox-pyne[lsp]"), and is not
+part of this package.

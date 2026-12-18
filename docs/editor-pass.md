@@ -1,3 +1,8 @@
+<!--
+Copyright (C) 2024-2026 jango_blockchained
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Editor pass — 2026-11-10
 
 Review of `hoox-sh.pyne` against `pyne-lsp` from `hoox-pyne` 0.6.34, then fixes exercised in VS Code.

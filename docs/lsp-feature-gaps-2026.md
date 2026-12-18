@@ -1,3 +1,8 @@
+<!--
+Copyright (C) 2024-2026 jango_blockchained
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # LSP / VS Code feature review — November 2026
 
 Status: research note. No behavior changed.

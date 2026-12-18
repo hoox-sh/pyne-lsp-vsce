@@ -32,6 +32,10 @@ All notable changes to pyne are documented here.
 
 ## [0.6.1] — 2026-11-16
 
+### Added
+
+- Added LICENSING.md + NOTICE; copyright/SPDX headers added across first-party files.
+
 ### Changed
 
 - **Hover cards.** A known kind chip gets one codicon, and decorating twice does not stack a second icon. The kind chip, code fence, and rules are easier to read on AXIS Void, AXIS Day, HOOX Signal, and PYNE Volt. The line-profiler gutter hover uses the same compact chip (line, ms, execs, share, and the phase split when the run reports it).
